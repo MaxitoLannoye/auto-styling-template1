@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Auto Styling - PPF, Tint, Wraps & Color PPF</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a202c;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 0 80px;
+            margin-top: 70px;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 15px 30px;
+            border: 2px solid white;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        .hero-image {
+            position: relative;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .stats-card {
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            color: #333;
+        }
+        
+        .stats-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 42px;
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: 20px;
+            color: #718096;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .service-card h3 {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #1a202c;
+        }
+        
+        .service-card p {
+            color: #718096;
+            margin-bottom: 20px;
+        }
+        
+        .service-features {
+            list-style: none;
+        }
+        
+        .service-features li {
+            color: #a0aec0;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        /* Interactive Sections */
+        .interactive-section {
+            background: white;
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 60px;
+        }
+        
+        .interactive-title {
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1a202c;
+        }
+        
+        .tint-visualizer {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        
+        .car-preview {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .car-preview img {
+            width: 100%;
+            display: block;
+        }
+        
+        .tint-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+        
+        .tint-controls h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1a202c;
+        }
+        
+        .slider-container {
+            margin-bottom: 30px;
+        }
+        
+        .slider-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #4a5568;
+        }
+        
+        .tint-slider {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .tint-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .tint-presets {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .preset-button {
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .preset-button:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+        
+        .preset-preview {
+            width: 100%;
+            height: 30px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        
+        .benefits-box {
+            background: linear-gradient(135deg, #ebf8ff 0%, #e6fffa 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .benefits-title {
+            font-weight: 600;
+            color: #2b6cb0;
+            margin-bottom: 15px;
+        }
+        
+        .benefits-list {
+            list-style: none;
+        }
+        
+        .benefits-list li {
+            color: #2c5282;
+            font-size: 14px;
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .benefits-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #38a169;
+            font-weight: bold;
+        }
+        
+        /* PPF Visualizer */
+        .ppf-visualizer {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .ppf-preview {
+            position: relative;
+        }
+        
+        .ppf-preview img {
+            width: 100%;
+            border-radius: 12px;
+        }
+        
+        .ppf-overlay {
+            position: absolute;
+            inset: 0;
+        }
+        
+        .ppf-packages {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .package-option {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .package-option:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+        
+        .package-option.active {
+            border-color: #667eea;
+            background: #ebf8ff;
+        }
+        
+        .package-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .package-name {
+            font-weight: 600;
+            font-size: 18px;
+            color: #1a202c;
+        }
+        
+        .package-price {
+            font-weight: bold;
+            font-size: 20px;
+            color: #667eea;
+        }
+        
+        .package-description {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .quote-button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: transform 0.3s;
+        }
+        
+        .quote-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Gallery */
+        .gallery {
+            padding: 100px 0;
+            background: #f7fafc;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            color: #718096;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .gallery-item {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .gallery-content {
+            padding: 25px;
+        }
+        
+        .gallery-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #1a202c;
+        }
+        
+        .gallery-description {
+            color: #718096;
+        }
+        
+        /* Contact */
+        .contact {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        
+        .contact-info h3 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #1a202c;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ebf8ff 0%, #e6fffa 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            font-size: 20px;
+        }
+        
+        .contact-details h4 {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #1a202c;
+        }
+        
+        .contact-details p {
+            color: #718096;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #4a5568;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .submit-button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .submit-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a202c;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #2d3748;
+            padding-top: 20px;
+            text-align: center;
+            color: #a0aec0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero h1 { font-size: 36px; }
+            .tint-visualizer { grid-template-columns: 1fr; }
+            .ppf-visualizer { grid-template-columns: 1fr; }
+            .contact-content { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .checkbox-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="container">
+        <div class="nav-content">
+            <div class="logo">
+                <div class="logo-icon">E</div>
+                <span class="logo-text">Elite Auto Styling</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="cta-button">Get Quote</button>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div>
+                <h1>Premium Auto Styling Services</h1>
+                <p>Paint protection, window tinting, vinyl wraps, and color PPF. Transform and protect your vehicle with our expert services.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary">View Services</button>
+                    <button class="btn-secondary">Book Consultation</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Luxury car">
+                <div class="stats-card">
+                    <div class="stats-number">500+</div>
+                    <div>Cars Protected</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="services">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Services</h2>
+            <p>Professional auto styling with cutting-edge technology</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon" style="background: #dbeafe; color: #3b82f6;">🛡️</div>
+                <h3>Paint Protection Film</h3>
+                <p>Invisible protection against scratches, chips, and environmental damage.</p>
+                <ul class="service-features">
+                    <li>• Self-healing technology</li>
+                    <li>• 10-year warranty</li>
+                    <li>• Custom coverage options</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon" style="background: #f3e8ff; color: #8b5cf6;">🎯</div>
+                <h3>Window Tinting</h3>
+                <p>Premium films for privacy, UV protection, and enhanced comfort.</p>
+                <ul class="service-features">
+                    <li>• 99% UV rejection</li>
+                    <li>• Heat reduction</li>
+                    <li>• Lifetime warranty</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon" style="background: #dcfce7; color: #22c55e;">🎨</div>
+                <h3>Vinyl Wraps</h3>
+                <p>Complete color changes and custom designs for your vehicle.</p>
+                <ul class="service-features">
+                    <li>• Full or partial wraps</li>
+                    <li>• Custom designs</li>
+                    <li>• Paint protection</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon" style="background: #fee2e2; color: #ef4444;">❤️</div>
+                <h3>Color PPF</h3>
+                <p>Color-changing protection film for the ultimate transformation.</p>
+                <ul class="service-features">
+                    <li>• Color + protection</li>
+                    <li>• Removable</li>
+                    <li>• Premium finishes</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tint Visualizer -->
+        <div class="interactive-section">
+            <h3 class="interactive-title">Window Tint Visualizer</h3>
+            <div class="tint-visualizer">
+                <div class="car-preview">
+                    <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Car for tinting">
+                    <div class="tint-overlay" id="tintOverlay"></div>
+                </div>
+                <div class="tint-controls">
+                    <h4>Choose Your Tint Level</h4>
+                    <div class="slider-container">
+                        <label class="slider-label">Tint Percentage: <span id="tintValue">35%</span></label>
+                        <input type="range" class="tint-slider" id="tintSlider" min="5" max="70" value="35">
+                    </div>
+                    <div class="tint-presets">
+                        <button class="preset-button" onclick="setTint(70)">
+                            <div class="preset-preview" style="background: rgba(0,0,0,0.3);"></div>
+                            <span>70% (Legal)</span>
+                        </button>
+                        <button class="preset-button" onclick="setTint(35)">
+                            <div class="preset-preview" style="background: rgba(0,0,0,0.65);"></div>
+                            <span>35% (Popular)</span>
+                        </button>
+                        <button class="preset-button" onclick="setTint(5)">
+                            <div class="preset-preview" style="background: rgba(0,0,0,0.95);"></div>
+                            <span>5% (Limo)</span>
+                        </button>
+                    </div>
+                    <div class="benefits-box">
+                        <div class="benefits-title">Benefits at <span id="benefitLevel">35%</span>:</div>
+                        <ul class="benefits-list" id="tintBenefits">
+                            <li>Reduces heat by 40%</li>
+                            <li>Blocks 99% of UV rays</li>
+                            <li>Good privacy and style</li>
+                            <li>Legal in most states</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PPF Visualizer -->
+        <div class="interactive-section">
+            <h3 class="interactive-title">PPF Coverage Options</h3>
+            <div class="ppf-visualizer">
+                <div class="ppf-preview">
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Car outline">
+                    <div class="ppf-overlay" id="ppfOverlay">
+                        <!-- Coverage areas will be highlighted here -->
+                    </div>
+                </div>
+                <div class="ppf-packages">
+                    <div class="package-option" onclick="showPPFPackage('basic', this)">
+                        <div class="package-header">
+                            <div class="package-name">Basic Package</div>
+                            <div class="package-price">$1,200</div>
+                        </div>
+                        <div class="package-description">Essential protection for high-impact areas</div>
+                    </div>
+                    <div class="package-option" onclick="showPPFPackage('premium', this)">
+                        <div class="package-header">
+                            <div class="package-name">Premium Package</div>
+                            <div class="package-price">$2,400</div>
+                        </div>
+                        <div class="package-description">Extended coverage including hood and fenders</div>
+                    </div>
+                    <div class="package-option" onclick="showPPFPackage('full', this)">
+                        <div class="package-header">
+                            <div class="package-name">Full Coverage</div>
+                            <div class="package-price">$4,800</div>
+                        </div>
+                        <div class="package-description">Complete protection for the entire vehicle</div>
+                    </div>
+                    <button class="quote-button">Get Custom Quote</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="gallery">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Work</h2>
+            <p>See the transformation</p>
+        </div>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+            <button class="filter-btn" onclick="filterGallery('ppf', this)">PPF</button>
+            <button class="filter-btn" onclick="filterGallery('tint', this)">Tinting</button>
+            <button class="filter-btn" onclick="filterGallery('wrap', this)">Wraps</button>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item" data-category="ppf">
+                <img src="https://images.unsplash.com/photo-1549399543-e3a8e66b91c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="PPF Installation" class="gallery-image">
+                <div class="gallery-content">
+                    <h3 class="gallery-title">Full Front PPF</h3>
+                    <p class="gallery-description">Complete paint protection on BMW M3</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="tint">
+                <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Window tinting" class="gallery-image">
+                <div class="gallery-content">
+                    <h3 class="gallery-title">Ceramic Tint</h3>
+                    <p class="gallery-description">35% ceramic tint installation</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="wrap">
+                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Vinyl wrap" class="gallery-image">
+                <div class="gallery-content">
+                    <h3 class="gallery-title">Matte Black Wrap</h3>
+                    <p class="gallery-description">Full vehicle color change</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="ppf">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Color PPF" class="gallery-image">
+                <div class="gallery-content">
+                    <h3 class="gallery-title">Color PPF</h3>
+                    <p class="gallery-description">Satin finish color protection film</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="tint">
+                <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Luxury car tint" class="gallery-image">
+                <div class="gallery-content">
+                    <h3 class="gallery-title">Premium Tint</h3>
+                    <p class="gallery-description">Luxury sedan complete tinting</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="wrap">
+                <img src="https://images.unsplash.com/photo-1594736797933-d0f1c59651e4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Chrome wrap" class="gallery-image">
+                <div class="gallery-content">
+                    <h3 class="gallery-title">Chrome Delete</h3>
+                    <p class="gallery-description">Satin black accent wrapping</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact">
+    <div class="container">
+        <div class="section-title">
+            <h2>Get Your Quote</h2>
+            <p>Ready to protect and transform your vehicle?</p>
+        </div>
+
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <h4>Address</h4>
+                        <p>123 Auto Care Dr, Your City, ST 12345</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-details">
+                        <h4>Phone</h4>
+                        <p>(555) 123-4567</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div class="contact-details">
+                        <h4>Email</h4>
+                        <p>info@eliteautostyling.com</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px;">
+                    <h4 style="font-weight: 600; margin-bottom: 20px; color: #1a202c;">Business Hours</h4>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px; color: #718096;">
+                        <span>Monday - Friday:</span>
+                        <span>8:00 AM - 6:00 PM</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px; color: #718096;">
+                        <span>Saturday:</span>
+                        <span>9:00 AM - 4:00 PM</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; color: #718096;">
+                        <span>Sunday:</span>
+                        <span>Closed</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3 style="font-size: 24px; font-weight: bold; margin-bottom: 30px; color: #1a202c;">Request Quote</h3>
+                <form>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-input" placeholder="John">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-input" placeholder="Doe">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone</label>
+                        <input type="tel" class="form-input" placeholder="(555) 123-4567">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Vehicle Information</label>
+                        <input type="text" class="form-input" placeholder="Year, Make, Model">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Services Interested In</label>
+                        <div class="checkbox-grid">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ppf">
+                                <label for="ppf">Paint Protection Film</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="tint">
+                                <label for="tint">Window Tinting</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="wrap">
+                                <label for="wrap">Vinyl Wraps</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="colorppf">
+                                <label for="colorppf">Color PPF</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Additional Details</label>
+                        <textarea class="form-textarea" placeholder="Tell us more about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Send Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="logo" style="margin-bottom: 20px;">
+                    <div class="logo-icon">E</div>
+                    <span style="color: white; font-size: 20px; font-weight: bold;">Elite Auto Styling</span>
+                </div>
+                <p style="color: #a0aec0; margin-bottom: 20px;">Professional auto styling services with premium materials and expert installation.</p>
+                <div style="display: flex; gap: 15px;">
+                    <span style="color: #a0aec0; font-size: 20px; cursor: pointer;">📘</span>
+                    <span style="color: #a0aec0; font-size: 20px; cursor: pointer;">📷</span>
+                    <span style="color: #a0aec0; font-size: 20px; cursor: pointer;">🐦</span>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Paint Protection Film</a></li>
+                    <li><a href="#">Window Tinting</a></li>
+                    <li><a href="#">Vinyl Wraps</a></li>
+                    <li><a href="#">Color PPF</a></li>
+                    <li><a href="#">Ceramic Coating</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Team</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Reviews</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Warranty</a></li>
+                    <li><a href="#">Care Instructions</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Book Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Elite Auto Styling. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+// Tint Visualizer Functions
+const tintSlider = document.getElementById('tintSlider');
+const tintOverlay = document.getElementById('tintOverlay');
+const tintValue = document.getElementById('tintValue');
+const benefitLevel = document.getElementById('benefitLevel');
+const tintBenefits = document.getElementById('tintBenefits');
+
+function updateTint(value) {
+    const opacity = (100 - value) / 100;
+    tintOverlay.style.background = `rgba(0, 0, 0, ${opacity})`;
+    tintValue.textContent = value + '%';
+    benefitLevel.textContent = value + '%';
+    
+    // Update benefits based on tint level
+    let benefits = [];
+    if (value >= 50) {
+        benefits = [
+            '<li>Legal in all states</li>',
+            '<li>Reduces glare</li>',
+            '<li>Basic UV protection</li>',
+            '<li>Minimal heat reduction</li>'
+        ];
+    } else if (value >= 20) {
+        benefits = [
+            '<li>Reduces heat by 40-60%</li>',
+            '<li>Blocks 99% of UV rays</li>',
+            '<li>Good privacy and style</li>',
+            '<li>Legal in most states</li>'
+        ];
+    } else {
+        benefits = [
+            '<li>Maximum heat reduction</li>',
+            '<li>Complete UV protection</li>',
+            '<li>Maximum privacy</li>',
+            '<li>Check local laws</li>'
+        ];
+    }
+    
+    tintBenefits.innerHTML = benefits.join('');
+}
+
+function setTint(value) {
+    tintSlider.value = value;
+    updateTint(value);
+}
+
+tintSlider.addEventListener('input', (e) => {
+    updateTint(e.target.value);
+});
+
+// Initialize tint
+updateTint(35);
+
+// PPF Coverage Visualizer
+function showPPFPackage(packageType, element) {
+    // Remove active class from all packages
+    document.querySelectorAll('.package-option').forEach(pkg => {
+        pkg.classList.remove('active');
+    });
+    
+    // Add active class to clicked package
+    element.classList.add('active');
+    
+    // Update overlay based on package (simplified visual feedback)
+    const overlay = document.getElementById('ppfOverlay');
+    let overlayColor = '';
+    
+    if (packageType === 'basic') {
+        overlayColor = 'linear-gradient(to bottom, rgba(59, 130, 246, 0.3) 0%, transparent 30%)';
+    } else if (packageType === 'premium') {
+        overlayColor = 'linear-gradient(to bottom, rgba(59, 130, 246, 0.3) 0%, rgba(59, 130, 246, 0.2) 50%, transparent 70%)';
+    } else if (packageType === 'full') {
+        overlayColor = 'rgba(59, 130, 246, 0.3)';
+    }
+    
+    overlay.style.background = overlayColor;
+}
+
+// Gallery Filter
+function filterGallery(category, element) {
+    const items = document.querySelectorAll('.gallery-item');
+    const buttons = document.querySelectorAll('.filter-btn');
+    
+    // Update button styles
+    buttons.forEach(btn => {
+        btn.classList.remove('active');
+    });
+    element.classList.add('active');
+    
+    // Filter items
+    items.forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+            item.style.display = 'block';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+
+// Smooth scrolling for navigation
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// Form submission
+document.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Thank you for your request! We will contact you within 24 hours.');
+});
+
+// Add some loading animations
+window.addEventListener('load', function() {
+    document.querySelectorAll('.service-card, .gallery-item').forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+            item.style.transition = 'all 0.6s ease';
+            item.style.opacity = '1';
+            item.style.transform = 'translateY(0)';
+        }, index * 100);
+    });
+});
+</script>
+
+</body>
+</html>
+            
